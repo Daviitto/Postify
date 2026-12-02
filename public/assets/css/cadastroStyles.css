@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+body {
+    background-color: #0F172A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.back-to-feed a {
+    color: #FFFFFF;
+    outline: none;
+    text-decoration: none;
+}
+
+.back-to-feed {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 70px;
+    height: 45px;
+    padding: 5px;
+    background-color: #2563EB;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    border-radius: 20%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+}
+
+.back-to-feed:hover {
+    background-color: #1D4ED8;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #2563EB;
+}
+.logo-post {
+    color: #FFFFFF;
+}
+
+.logo-ify {
+    color: #2563EB;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 350px;
+    height: auto;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    padding: 40px 20px 30px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    gap: 20px;
+}
+
+h1 {
+    color: #0c1a3ae3;
+    text-align: center;
+    margin: 0;
+}
+
+form {
+    width: 100%;
+}
+
+.input-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.input-container input:focus {
+    outline: none;
+    border-color: #2c5abe;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: -14px;
+
+}   
+
+button {
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    &:hover {
+        background-color: #1D4ED8;
+    }
+}

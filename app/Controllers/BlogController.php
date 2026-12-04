@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../Models/PostagemModel.php';
 require_once __DIR__ . '/../Models/ComentarioModel.php';
+require_once __DIR__ . '/../Models/UsuarioModel.php';
 
 class BlogController
 {
@@ -188,6 +189,48 @@ class BlogController
         }
 
         require_once __DIR__ . '/../Views/postagem.php';
+    }
+
+    public function salvarComentario() 
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: ?rota=feed');
+            exit;
+        }
+
+        if (
+            !isset($_SESSION['logado']) ||
+            $_SESSION['logado'] !== true ||
+            !isset($_SESSION['usuario_id'])
+        ) {
+            header('Location: ?rota=login');
+            exit;
+        }
+        $postagemId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
+
+        if ($postagemId === false || $postagemId <= 0) {
+            header('Location: ?rota=feed&erro=1');
+            exit;
+        }
+
+        $comentario = trim($_POST['comentario'] ?? '');
+
+        if ($comentario === '') {
+    header('Location: ?rota=postagem&id=' . $postagemId . '&erro=1');
+    exit;
+
+    }
+     
+    $comentarioModel = new ComentarioModel();
+    $comentarioModel->salvarComentario(
+        $comentario,
+        $_SESSION['usuario_id'],
+        $postagemId
+        );
+
+        header('Location: ?rota=postagem&id=' . $postagemId . '&sucesso=1');
+        exit;
+
     }
 }
 

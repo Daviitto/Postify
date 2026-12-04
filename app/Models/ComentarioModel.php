@@ -28,6 +28,19 @@ class ComentarioModel{
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function salvarComentario($comentario, $usuarioId, $postagemId)
+    {
+        $sql = "INSERT INTO comentarios (comentario, usuario_id, postagem_id, data_criacao) 
+                VALUES (:comentario, :usuario_id, :postagem_id, NOW())";
+
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            'comentario' => $comentario,
+            'usuario_id' => $usuarioId,
+            'postagem_id' => $postagemId
+        ]);
+    }
     
 }
 

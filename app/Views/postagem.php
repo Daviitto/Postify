@@ -1,3 +1,7 @@
+<?php /** @var array $postagem */ ?>
+<?php /** @var array $comentarios */ ?>
+<?php /** @var int|null $usuarioId Variável fornecida pelo BlogController */ ?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -40,10 +44,10 @@
     </div>
 
     <section>
-        <?php if (isset($_SESSION['logado']) && $_SESSION['logado'] === true): ?>
+        <?php if ($usuarioId !== null): ?>
             <h2>Deixe seu comentário</h2>
 
-            <form action="actions/salvarComentarios.php?id=<?= (int)$postagem['id'] ?>" method="POST">
+            <form action="?rota=salvarComentario&id=<?= (int)$postagem['id'] ?>" method="POST">
                 <textarea
                     name="comentario"
                     placeholder="Escreva seu comentário..."

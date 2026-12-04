@@ -232,6 +232,39 @@ class BlogController
         exit;
 
     }
+
+    public function excluirComentario()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: ?rota=feed');
+            exit;
+        }
+
+        if (
+            !isset($_SESSION['logado']) ||
+            $_SESSION['logado'] !== true ||
+            !isset($_SESSION['usuario_id'])
+        ) {
+            header('Location: ?rota=login');
+            exit;
+        }
+
+        $idComentario = filter_var($_POST['id_comentario'] ?? null, FILTER_VALIDATE_INT);
+        if ($idComentario === false || $idComentario <= 0) {
+            header('Location: ?rota=feed&erro=1');
+            exit;
+        }
+
+        $comentarioModel = new ComentarioModel();
+        $comentarioModel->excluirComentario(
+            $idComentario,
+            $_SESSION['usuario_id'],
+            $_POST['postagem_id']
+        );
+        header('Location: ?rota=feed&sucesso=1');
+        exit;
+        }
 }
+
 
 ?>

@@ -255,6 +255,21 @@ button:hover {
     margin: 0 0 10px;
 }
 
+.comentario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+}
+
+.comentario-card .btn-excluir-comentario {
+    background-color: #DC2626;
+    margin-top: 0;
+}
+
+.comentario-card .btn-excluir-comentario:hover {
+    background-color: #B91C1C;
+}
+
 .sem-comentarios {
     color: #CBD5E1;
 }

@@ -15,6 +15,7 @@ O **Postify** é uma aplicação web de comunidade em PHP com cadastro e autenti
 - Edição e exclusão apenas pelo autor da publicação
 - Adição de comentários em publicações
 - Listagem dos comentários com autor e data
+- Rota POST para exclusão de comentários pelo usuário que os publicou
 - Proteção de rotas administrativas por sessão
 - Interface responsiva em português
 
@@ -33,13 +34,6 @@ Não há dependências externas gerenciadas por Composer, npm ou outro gerenciad
 ## Estrutura do projeto
 
 ```
-├── 📁 actions
-│   ├── 🐘 cadastrar.php
-│   ├── 🐘 excluirPostagem.php
-│   ├── 🐘 logout.php
-│   ├── 🐘 salvarComentarios.php
-│   ├── 🐘 salvarPostagem.php
-│   └── 🐘 validar.php
 ├── 📁 app
 │   ├── 📁 Controllers
 │   │   ├── 🐘 AuthController.php
@@ -78,7 +72,6 @@ Não há dependências externas gerenciadas por Composer, npm ou outro gerenciad
 - `app/Views/`: contém as páginas e formulários da interface.
 - `config/conexao.php`: configura a conexão com o banco MySQL.
 - `public/assets/css/`: contém os estilos de cada tela.
-- `actions/`: mantém implementações PHP antigas, independentes do roteador principal.
 
 ## Banco de dados
 
@@ -173,6 +166,7 @@ O projeto utiliza o parâmetro `rota` para selecionar cada tela. Exemplos:
 | Criar postagem | `http://localhost/LoginCadastro/public/index.php?rota=criarPostagem` |
 | Editar postagem | `http://localhost/LoginCadastro/public/index.php?rota=editarPostagem&id=1` |
 | Visualizar postagem | `http://localhost/LoginCadastro/public/index.php?rota=postagem&id=1` |
+| Excluir comentário (POST) | `http://localhost/LoginCadastro/public/index.php?rota=excluirComentario` |
 
 ## Fluxo de uso
 
@@ -192,6 +186,7 @@ O projeto utiliza o parâmetro `rota` para selecionar cada tela. Exemplos:
 - Quebras de linha são convertidas em `<br>` com `nl2br()` antes da saída.
 - IDs recebidos por requisição são validados com `FILTER_VALIDATE_INT`.
 - Exclusão e edição de postagens exigem correspondência entre o ID da postagem e o usuário da sessão.
+- A exclusão de comentários exige sessão autenticada e confere o usuário dono do comentário e a postagem associada.
 - Operações sensíveis verificam o método HTTP e o estado da sessão.
 
 ## Organização MVC
@@ -202,8 +197,3 @@ O `BlogController` controla o feed, a visualização, a criação, a edição e 
 
 Os modelos isolam as consultas SQL e as views recebem os dados já preparados pelo controller.
 
-## Scripts da pasta `actions`
-
-A pasta `actions` contém versões anteriores ou auxiliares dos formulários. Para o fluxo principal documentado acima, o ponto de entrada recomendado é `public/index.php`, que encaminha as requisições aos controllers.
-
-Alguns scripts antigos podem conter redirecionamentos para arquivos de versões anteriores da estrutura e não devem ser usados isoladamente se não forem atualizados.

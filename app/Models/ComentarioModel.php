@@ -42,6 +42,21 @@ class ComentarioModel{
         ]);
     }
     
+    public function excluirComentario($idComentario, $usuarioId, $postagemId)
+    {
+        $sql = "DELETE FROM comentarios 
+                WHERE id = :id_comentario 
+                AND usuario_id = :usuario_id 
+                AND postagem_id = :postagem_id";
+
+                $stmt = $this->pdo->prepare($sql);
+                return $stmt->execute([
+                    'id_comentario' => $idComentario,
+                    'usuario_id' => $usuarioId,
+                    'postagem_id' => $postagemId
+                ]);
+
+    }
 }
 
 ?>

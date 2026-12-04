@@ -46,6 +46,9 @@ if ($rota === 'feed') {
 } elseif ($rota === 'salvarComentario') {
     $controller = new BlogController();
     $controller->salvarComentario();
+} elseif ($rota === 'excluirComentario') {
+    $controller = new BlogController();
+    $controller->excluirComentario();
 } else {
     http_response_code(404);
     echo 'Página não encontrada.';

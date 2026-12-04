@@ -19,27 +19,21 @@
     <div class="container">
         <h1>Cadastro de Usuário</h1>
 
-        <?php if ($erro === '1'): ?>
-            <p>Preencha todos os campos.</p>
-        <?php elseif ($erro === '2'): ?>
-            <p>As senhas não coincidem.</p>
-        <?php elseif ($erro === '3'): ?>
-            <p>Este e-mail já está cadastrado.</p>
-        <?php endif; ?>
+        <?php echo '<p>' . $erro . '</p>'; ?>
 
         <form action="?rota=cadastrar" method="POST">
             <div class="input-container">
                 <label for="nome">Nome:</label>
-                <input type="text" id="nome" name="nome" required>
+                <input type="text" id="nome" name="nome">
 
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email">
 
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" required>
+                <input type="password" id="senha" name="senha" >
 
                 <label for="confirmar_senha">Confirmar Senha:</label>
-                <input type="password" id="confirmar_senha" name="confirmar_senha" required>
+                <input type="password" id="confirmar_senha" name="confirmar_senha" >
 
                 <button type="submit">Cadastrar</button>
             </div>

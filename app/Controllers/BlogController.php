@@ -189,11 +189,26 @@ class BlogController
         }
 
         $config = HTMLPurifier_Config::createDefault();
-        $config->set('HTML.Allowed', 'p,br,b,strong,i,em,u,s,ul,ol,li,blockquote,h1,h2,h3,a[href|title]');
+        $config->set(
+            'HTML.Allowed',
+            'p,br,b,strong,i,em,u,s,ul,ol,li,blockquote,h1,h2,h3,a[href|title],img[src|alt|width|height]'
+        );
+        $config->set('URI.AllowedSchemes', [
+    'http' => true,
+    'https' => true,
+    'mailto' => true,
+    'ftp' => true,
+    'nntp' => true,
+    'news' => true,
+    'tel' => true,
+    'data' => true,
+]);
         $purifier = new HTMLPurifier($config);
 
-        $conteudoSeguro = $purifier->purify($postagem['conteudo']);
+        preg_match('~src="([^"]+)"~i', $postagem['conteudo'], $imagem);
+        $src = $imagem[1] ?? '';
 
+        $conteudoSeguro = $purifier->purify($postagem['conteudo']);
         require_once __DIR__ . '/../Views/postagem.php';
     }
 

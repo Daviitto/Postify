@@ -63,8 +63,9 @@
 
     <script>
         $('#conteudo').summernote({
-            height: 300
-        });
+            height: 300,
+            dialogsInBody: true
+     });
     </script>
 </body>
 </html>

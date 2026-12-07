@@ -113,6 +113,12 @@ header {
     margin: 15px 0;
 }
 
+.conteudo-postagem img {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+}
+
 
 /* Card da publicação */
 .cardPost {

@@ -7,7 +7,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="assets/css/postagemStyles.css">
+        <link rel="stylesheet" href="assets/css/postagemStyles.css?v=2">
         <title><?= htmlspecialchars($postagem['titulo'], ENT_QUOTES, 'UTF-8') ?> - Postify</title>
     </head>
     <body>

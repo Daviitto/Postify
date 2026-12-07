@@ -2,6 +2,7 @@
 
 session_start();
 
+require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../app/Controllers/BlogController.php';
 require_once __DIR__ . '/../app/Controllers/AuthController.php';
 

@@ -188,10 +188,16 @@ class BlogController
             exit('Postagem não encontrada.');
         }
 
+        $config = HTMLPurifier_Config::createDefault();
+        $config->set('HTML.Allowed', 'p,br,b,strong,i,em,u,s,ul,ol,li,blockquote,h1,h2,h3,a[href|title]');
+        $purifier = new HTMLPurifier($config);
+
+        $conteudoSeguro = $purifier->purify($postagem['conteudo']);
+
         require_once __DIR__ . '/../Views/postagem.php';
     }
 
-    public function salvarComentario() 
+    public function salvarComentario()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('Location: ?rota=feed');
@@ -216,21 +222,19 @@ class BlogController
         $comentario = trim($_POST['comentario'] ?? '');
 
         if ($comentario === '') {
-    header('Location: ?rota=postagem&id=' . $postagemId . '&erro=1');
-    exit;
+            header('Location: ?rota=postagem&id=' . $postagemId . '&erro=1');
+            exit;
+        }
 
-    }
-     
-    $comentarioModel = new ComentarioModel();
-    $comentarioModel->salvarComentario(
-        $comentario,
-        $_SESSION['usuario_id'],
-        $postagemId
+        $comentarioModel = new ComentarioModel();
+        $comentarioModel->salvarComentario(
+            $comentario,
+            $_SESSION['usuario_id'],
+            $postagemId
         );
 
         header('Location: ?rota=postagem&id=' . $postagemId . '&sucesso=1');
         exit;
-
     }
 
     public function excluirComentario()
@@ -263,8 +267,6 @@ class BlogController
         );
         header('Location: ?rota=feed&sucesso=1');
         exit;
-        }
+    }
 }
-
-
 ?>

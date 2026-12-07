@@ -35,9 +35,9 @@
 
             <hr>
 
-            <p>
-                <?= nl2br(htmlspecialchars($postagem['conteudo'], ENT_QUOTES, 'UTF-8')) ?>
-            </p>
+            <div class="conteudo-postagem">
+                <?= $conteudoSeguro ?>
+            </div>
         </div>
 
         <section>

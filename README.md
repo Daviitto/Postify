@@ -11,25 +11,40 @@ O **Postify** é uma aplicação web de comunidade em PHP com cadastro e autenti
 - Feed com todas as publicações, autor e data de criação
 - Resumo automático do conteúdo no feed
 - Criação de novas publicações
+- Editor rico Summernote para títulos e conteúdos formatados
+- Inserção de imagens no conteúdo das postagens
 - Visualização completa de uma publicação
 - Edição e exclusão apenas pelo autor da publicação
 - Adição de comentários em publicações
 - Listagem dos comentários com autor e data
-- Rota POST para exclusão de comentários pelo usuário que os publicou
+- Exclusão de comentários pelo autor do comentário ou pelo autor da postagem
 - Proteção de rotas administrativas por sessão
 - Interface responsiva em português
+- Sanitização do conteúdo HTML das publicações
+
+## Últimas atualizações
+
+- Interface de criação e edição de postagens com editor WYSIWYG Summernote.
+- Suporte à inserção de imagens no conteúdo das publicações.
+- Sanitização do conteúdo HTML exibido com HTMLPurifier.
+- Exclusão de comentários pelo autor do comentário ou pelo autor da publicação.
+- Melhorias de indentação e organização nas views e no controller.
 
 ## Tecnologias
 
 - PHP
 - MySQL/MariaDB
 - PDO
+- Composer
 - HTML5
 - CSS3
+- Summernote
+- jQuery
+- HTMLPurifier
 - Apache/XAMPP
 - Sessões PHP
 
-Não há dependências externas gerenciadas por Composer, npm ou outro gerenciador.
+O HTMLPurifier é instalado com Composer. Summernote e jQuery são carregados por CDN.
 
 ## Estrutura do projeto
 
@@ -135,6 +150,7 @@ Caso o banco já exista com uma estrutura própria, ajuste os nomes das tabelas 
 - Apache
 - MySQL ou MariaDB
 - PHP compatível com tipagem de propriedades e PDO
+- Composer
 
 ### Instalação
 
@@ -148,9 +164,15 @@ Caso o banco já exista com uma estrutura própria, ajuste os nomes das tabelas 
 
 3. Crie o banco `sistema-login` e as três tabelas descritas acima.
 
-4. Confirme os dados de conexão em `config/conexao.php`.
+4. Instale a dependência do HTMLPurifier:
 
-5. Acesse no navegador:
+   ```text
+   composer install
+   ```
+
+5. Confirme os dados de conexão em `config/conexao.php`.
+
+6. Acesse no navegador:
 
    ```text
    http://localhost/LoginCadastro/public/index.php
@@ -183,10 +205,12 @@ O projeto utiliza o parâmetro `rota` para selecionar cada tela. Exemplos:
 - Senhas são criptografadas com o algoritmo padrão da função `password_hash()`.
 - Consultas ao banco usam instruções preparadas do PDO.
 - Dados exibidos em HTML são escapados com `htmlspecialchars()`.
+- O conteúdo das postagens é sanitizado com HTMLPurifier antes da exibição.
+- HTMLPurifier permite formatação segura, links e imagens, incluindo URLs HTTP, HTTPS e data.
 - Quebras de linha são convertidas em `<br>` com `nl2br()` antes da saída.
 - IDs recebidos por requisição são validados com `FILTER_VALIDATE_INT`.
 - Exclusão e edição de postagens exigem correspondência entre o ID da postagem e o usuário da sessão.
-- A exclusão de comentários exige sessão autenticada e confere o usuário dono do comentário e a postagem associada.
+- A exclusão de comentários exige sessão autenticada e pode ser realizada pelo autor do comentário ou pelo autor da postagem.
 - Operações sensíveis verificam o método HTTP e o estado da sessão.
 
 ## Organização MVC
